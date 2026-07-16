@@ -4,6 +4,7 @@ import (
 	"time"
 
 	"github.com/dj/codex-top/internal/codexlog"
+	"github.com/dj/codex-top/internal/history"
 )
 
 type Dashboard struct {
@@ -14,6 +15,7 @@ type Dashboard struct {
 	LatestTurn      codexlog.TokenUsage
 	CurrentSession  codexlog.TokenUsage
 	LastUpdate      time.Time
+	ObservedTrend   history.Trends
 }
 
 type Today struct {

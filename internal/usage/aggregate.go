@@ -5,9 +5,10 @@ import (
 	"time"
 
 	"github.com/dj/codex-top/internal/codexlog"
+	"github.com/dj/codex-top/internal/history"
 )
 
-func BuildDashboard(observations []codexlog.Observation) Dashboard {
+func BuildDashboard(observations []codexlog.Observation, trends history.Trends) Dashboard {
 	sort.Slice(observations, func(i, j int) bool {
 		return observations[i].Timestamp.Before(observations[j].Timestamp)
 	})
@@ -55,6 +56,7 @@ func BuildDashboard(observations []codexlog.Observation) Dashboard {
 		LatestTurn:      latest.Payload.Info.LastTokenUsage,
 		CurrentSession:  latest.Payload.Info.TotalTokenUsage,
 		LastUpdate:      latest.Timestamp,
+		ObservedTrend:   trends,
 	}
 }
 

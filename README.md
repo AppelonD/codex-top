@@ -68,6 +68,12 @@ displaying useful statistics in a simple terminal interface.
 
 No prompts, responses, or telemetry are sent anywhere.
 
+On each run, `codex-top` stores a small history record containing only the
+observed quota percentage, timestamp, window duration, and reset time. The
+history is stored at `~/.local/share/codex-top/history.jsonl`, or under
+`$XDG_DATA_HOME` when that variable is set. It never stores prompts, responses,
+session content, authentication data, or raw Codex events.
+
 ## License
 
 MIT License
