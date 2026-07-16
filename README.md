@@ -40,7 +40,7 @@ Coming soon.
 ```bash
 git clone https://github.com/<your-user>/codex-top.git
 cd codex-top
-go build
+go build -o codex-top ./cmd/codex-top
 ```
 
 Run:
