@@ -1,0 +1,8 @@
+# Local binaries and private runtime metadata
+/codex-top
+/codex-top-test
+/bin/
+exports/
+imports/
+history.jsonl
+*.test
