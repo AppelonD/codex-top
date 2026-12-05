@@ -1,0 +1,141 @@
+# codex-top — development status and future backlog
+
+Updated: 2026-12-05. Repository: `AppelonD/codex-top`.
+Active branch/upstream: `feature/quota-finops` / `origin/feature/quota-finops`.
+Reviewed implementation checkpoint: `faecceaa39636a0c5ae3be075aa2a608254cc301`.
+The containing documentation commit is not an installation or implementation.
+
+## Decisions and verified existing behavior
+
+- **Keep the functioning Go implementation.** No Go-to-Rust migration, rewrite,
+  new language selection, installation or runtime change is authorized.
+- codex-top and AI LAB remain **independent repositories**. AI LAB records only
+  a handoff pointer and integration boundary; codex-top owns this backlog.
+- Existing architecture is a Go CLI with separate log parsing, usage/ledger,
+  configuration/history and output packages. Version-1 exports/imports already
+  support private multi-host metadata with validation, stable pseudonymous IDs,
+  duplicate/fork-prefix suppression and atomic local exports. Manual SSH/rsync
+  transfer is documented; automatic transfer is not implemented.
+- Exports and pseudonyms are **private**, not anonymized public data. No prompts,
+  responses, raw logs, authentication, session records or private measurements in
+  Git. Synthetic fixtures only. No private-data copy into the AI LAB repository.
+
+Review sources: [README](../README.md), [event types](../internal/codexlog/event.go),
+[reader](../internal/codexlog/reader.go), [ledger schema](../internal/ledger/model.go)
+and the existing ledger/output tests. Tracked documentation is currently the
+README; its existing roadmap and limitations remain open, not silently replaced.
+No tracked Rust discussion/ADR or Rust-related commit was found in the available
+checkout/history. Historical chat-only Rust proposals cannot be reliably recovered
+from this source review; recover any original notes before claiming a prior
+architecture decision. Do not copy raw conversations into Git.
+
+## Future tasks — documented only, not started
+
+### CT-001 — Permanent installation on Workshop and brat-girl
+
+Plan reproducible, version/checksum-verified installation on both peers, recording
+source/build version and rollback to the previous working Go binary. Review the
+current Go toolchain prerequisite and choose user-level paths only in that future
+task; do not make a temporary acceptance-test checkout a permanent installation.
+Preserve private data and existing configuration. Verify offline startup and
+capabilities on each host. **No installation performed by this checkpoint.**
+
+### CT-002 — Automatic secure private metadata synchronization
+
+Build on existing allowlisted export/import contracts and existing SSH trust,
+not copying `CODEX_HOME`, raw session logs or credentials. Decide an explicit
+opt-in transport/trigger, host identities, atomic replacement and freshness/conflict
+policy. Preserve mode 0700 directories / 0600 files, schema/size validation and
+idempotent duplicate suppression. Handle offline peers, partial transfers and
+stale imports visibly. Test with synthetic duplicate/fork/out-of-order/malformed
+fixtures. No automatic synchronizer, daemon, keys or transport choice implemented.
+
+### CT-003 — Optional non-blocking AI LAB start/handoff integration
+
+Future integration with `$ailab-start` and `$ailab-handoff` must be **optional and
+non-blocking**: absent codex-top, missing data, offline peers or bounded command
+failure may produce a clear informational warning, never block AI LAB startup,
+Git portability checks, handoff or production safety. Reuse an explicit codex-top
+CLI contract rather than importing its source or storing metadata in AI LAB.
+Private sync success/failure must be reported separately from Git handoff success.
+Agree the contract here first; any AI LAB skill/helper change is a separately
+approved task in AI LAB. No hooks or dependencies are added now.
+
+### CT-004 — Context-window monitoring per agent/session
+
+Investigate observable per-agent/session context capacity, occupied tokens,
+utilization and observation time/source, separately from cumulative usage, quota,
+cached-input and billing counters. Verify CLI versus VS Code data availability;
+never infer current occupancy from cumulative token totals or assume one global
+capacity. Missing attribution/capacity must be unavailable/unknown, not invented.
+Support changing capacities and stale observations; protect identities privately.
+The current token payload/ledger does not expose a context/compaction model.
+
+### CT-005 — Context-compaction observations
+
+Investigate reliable events/fields before implementation. Proposed measurements:
+
+- Capacity and tokens before/after, with attribution/source and observation times.
+- Utilization before/after: `100 * occupied / capacity` when capacity is known.
+- Released context: `before - after`; reduction: `100 * (before-after) / before`.
+- Compression ratio: `before / after`, only for a valid positive denominator.
+- Start/end event timestamps and duration **only when the source supports them**.
+  A before/after observation interval is not the true compaction duration.
+
+Distinguish explicit compaction events from suspected occupancy drops, model/
+capacity changes, new sessions and missing data; do not count cumulative usage
+reductions as freed context. Preserve rounding/uncertainty and unknown fields.
+Use synthetic examples for tests; validate zero denominators, event ordering,
+repeat/import deduplication, capacity changes and concurrent agents.
+
+A user-reported VS Code compaction observation was preserved in a private local
+note outside Git, including displayed values and a bounded observation interval.
+It is not a verified parser contract or a universal context capacity. Exact
+measurements and session data are intentionally absent here. That note is local
+only; automated peer synchronization has not been implemented or exercised.
+
+## Rust — historical considerations versus future proposals
+
+**Decided now:** retain Go and the working package architecture. There is no
+verified decision to migrate, select Rust for a component or change the native
+interface. The user recalls earlier Rust architecture/use-case discussions, but
+no preserved project source was found to substantiate their detailed conclusions.
+Recover and classify original decisions/proposals first rather than inventing them.
+
+**Investigation areas, not decisions:** identify what practical requirement Rust
+would solve, if any; compare maintainability, parsing/ledger correctness, deployment
+and measured resource needs with the current Go implementation. Keep CLI, domain
+accounting, private transport and rendering boundaries explicit. Any language
+comparison must preserve privacy, import/schema compatibility and accounting
+semantics. No performance or safety improvement is assumed from language alone.
+
+**Future proposals only:** an optional isolated prototype or specialized component
+could be evaluated if an actual requirement justifies it; possible evaluation
+areas include log/event ingestion, reusable accounting core or interactive TUI.
+These are candidate study areas, not recovered historical choices or approved work.
+No Rust toolchain, crates, FFI boundary, migration plan or implementation is selected.
+Synthetic contract/parity tests and a reversible benchmark plan would precede any
+separately approved experiment. Retaining Go may remain the final outcome.
+
+## Existing roadmap / residual items preserved
+
+- CSV history export, per-model usage, optional interactive TUI, detailed trends.
+- Advanced history is deferred; the legacy history file remains untouched.
+- No account-selection UI yet; source IDs are labels, not trusted host identity.
+- Credits observations do not establish billed usage/payment attribution.
+- Incomplete/stale/conflicting observations and missing logs remain visible.
+
+## Validation and precise continuation
+
+Documentation/source review only. No Go/Rust code changed and no new tests, build,
+installation, sync, runtime, telemetry collector or service command was run.
+Review documentation diff and Git privacy before the normal commit/push. Existing
+ignored `codex-top-test` in the temporary acceptance checkout is not committed,
+installed, replaced or certified portable by this checkpoint.
+
+For the next session: fetch this repository's `feature/quota-finops` normally,
+read this file and the README. Restore access to any private observation through
+an explicitly authorized private channel (not Git); locate original Rust notes if
+available. Await task-specific approval before CT-001–005 or Rust investigation.
+The next AI LAB handoff must mention these open tasks and the independent codex-top
+checkpoint; it must not claim private-note synchronization succeeded.

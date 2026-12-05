@@ -186,6 +186,10 @@ Never attach personal exports or raw session logs to public issues or PRs.
 
 ## Roadmap
 
+See [development status and future backlog](docs/development-status.md) for
+installation, private sync, optional AI LAB integration, context/compaction
+monitoring and the Go/Rust decision boundary. These are not implemented features.
+
 The following ideas are planned, but are not available yet:
 
 - Export usage history to CSV
