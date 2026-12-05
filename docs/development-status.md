@@ -91,8 +91,9 @@ repeat/import deduplication, capacity changes and concurrent agents.
 A user-reported VS Code compaction observation was preserved in a private local
 note outside Git, including displayed values and a bounded observation interval.
 It is not a verified parser contract or a universal context capacity. Exact
-measurements and session data are intentionally absent here. That note is local
-only; automated peer synchronization has not been implemented or exercised.
+measurements and session data are intentionally absent here. The note was initially
+local-only; the later authorized manual transfer is recorded below. Automated
+peer synchronization has not been implemented or exercised.
 
 ## Rust — historical considerations versus future proposals
 
@@ -139,3 +140,41 @@ an explicitly authorized private channel (not Git); locate original Rust notes i
 available. Await task-specific approval before CT-001–005 or Rust investigation.
 The next AI LAB handoff must mention these open tasks and the independent codex-top
 checkpoint; it must not claim private-note synchronization succeeded.
+
+
+## Closing handoff — manual private sync completed (2026-12-05)
+
+The user separately authorized one **manual** SSH/rsync export/import operation,
+not installation, automation, code changes or a language migration. Used the
+existing Go test binaries on Workshop and brat-girl; no permanent binary changed.
+
+- Fresh per-host allowlisted exports retained as an immutable common input pair.
+  Both native importers produced identical token/quota/credit report bodies
+  (excluding evaluation-clock heading), with matching export hashes. The empty
+  local session source in the frozen checks prevents ongoing session writes from
+  changing the compared snapshot; ordinary combined mode also succeeds on both.
+- Repeated imports of each exact source snapshot leave accounting unchanged on
+  both hosts. Verified total=input+output, input=cached+uncached and cache-hit
+  ratios. Quotas/credits use latest observations, never a sum across machines.
+- Both sources report incomplete coverage; the peer's last usage observation is
+  stale. Fresh export/transfer does not make old observations fresh or recover
+  absent logs. Live totals after the common snapshot can legitimately differ.
+- The private compaction note is now on **both hosts**, hash-identical, mode0600.
+  Private exports/imports, frozen reports and validation evidence remain under
+  each user's XDG codex-top data directory (`handoff-20261205`); no exact counters,
+  quota/credit values, raw logs or session data are committed here.
+- One diagnostic assertion initially expected a cross-source display warning
+  for same-source duplicate imports. Source review showed the warning applies
+  only across sources. The corrected numeric duplicate check passed on both;
+  no application change or new Go build/test suite was needed.
+
+Git/source portability and private synchronization are independent outcomes.
+This documentation checkpoint is pushed on `feature/quota-finops`; brat-girl's
+existing source checkout was not pulled/switched or installed by the sync task.
+On the next codex-top development session, cleanly fetch/fast-forward that same
+branch before reading this status. Existing ignored temporary binaries are not
+part of Git portability; source is recoverable from the remote.
+
+CT-001–005 and all Rust proposals remain **not started**; manual sync is not an
+automatic sync implementation or AI LAB skill integration. Next: read this status
+and await a separately scoped task. Preserve Go and existing accounting/privacy.
