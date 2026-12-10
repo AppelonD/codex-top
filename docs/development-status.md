@@ -6,6 +6,16 @@ Retained development branch: `feature/quota-finops` (CT-004 and CT-005).
 
 ## Current handoff — Workshop CT-001/002 acceptance (2026-12-10)
 
+**User-approved status: CT-001 — COMPLETED / ACCEPTED;
+CT-002 — COMPLETED / ACCEPTED (2026-12-10).**
+
+This acceptance covers permanent user installation, five-minute collection,
+secure two-host synchronization, accounting/deduplication and controlled
+offline/recovery verification on Workshop and brat-girl. The approval authorizes
+integration into `main` and a normal, non-force push, not further runtime changes.
+Keep `feature/quota-finops` for continued development; the limitations documented
+below remain valid and are not silently reclassified as complete coverage.
+
 Fetched `origin/main`; the clean worktree matched release baseline
 `57cb6a697402b5c375bceb4dce48c1971d427775` exactly. Work continued in the isolated
 `agents/genoptag-codex-top-pa-workshop-l-s-seneste` branch, not in another chat's
