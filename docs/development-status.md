@@ -1,9 +1,68 @@
 # codex-top — development status and future backlog
 
-Updated: 2026-12-05. Repository: `AppelonD/codex-top`.
+Updated: 2026-12-10. Repository: `AppelonD/codex-top`.
 Active branch/upstream: `feature/quota-finops` / `origin/feature/quota-finops`.
-Reviewed implementation checkpoint: `faecceaa39636a0c5ae3be075aa2a608254cc301`.
-The containing documentation commit is not an installation or implementation.
+
+## Current handoff — CT-001–003 implemented; brat-girl installed
+
+Implementation/source release: `6a619dd35dd32cc347fa745b20e2cc852ac82e6c`.
+See [operations and integration contract](operations.md) for precise commands,
+configuration, failure semantics and rollback. This handoff commit changes only
+this document; the installed binary deliberately identifies the implementation
+commit, not this later documentation checkpoint. No merge to main.
+
+- **CT-001:** permanent user-local executable installed on brat-girl, available on
+  PATH, with source version, SHA256 manifest, atomic current/previous symlinks and
+  rollback. Clean release checksum verified. Actual rollback to the provisional
+  working release and reinstall of the clean release both succeeded; hashes of
+  private exports/imports stayed unchanged and local display worked after rollback.
+  The existing repository binary was not overwritten.
+- **CT-002:** retained local metadata collection and bounded, validated SSH/rsync
+  pulls implemented. The five-minute persistent systemd user timer is enabled and
+  active on brat-girl, with an actual calendar-triggered job observed. It writes
+  local metadata before network attempts and preserves last-good peer imports.
+- **Live peer limitation:** the configured Workshop hostname is not resolvable
+  from brat-girl during verification. Actual status is `peer-unavailable`, not a
+  successful new transfer. The service exits nonzero as designed; the timer keeps
+  retrying, and local/combined display remains available. Confirm the existing SSH
+  endpoint/availability before claiming real peer recovery. No address, SSH trust
+  or authentication configuration has been guessed or created.
+- **CT-003:** `--trigger` dispatches the oneshot asynchronously with a bounded,
+  fail-open CLI contract. Real dispatch was verified. No AI LAB skill, helper,
+  hook or repository was modified or coupled to synchronization success.
+- **Scope:** only codex-top source and brat-girl's own installation/configuration
+  were changed. No installation or modification on Workshop or Head; no changes
+  in comfyui-api-server. Linger remains `no`, unchanged. A running user manager is
+  required; missed calendar runs catch up when it resumes. Fresh automatic peer
+  data still requires a separately authorized exporter/timer on that peer.
+
+Validation completed:
+
+- `gofmt`, `go vet ./...`, `go test ./...`, separate local binary build.
+- Synthetic offline/recovery, retained missing logs, duplicate/out-of-order and
+  partial/malformed/wrong-source/future peer data, private modes and concurrency.
+- Real subprocess timeout/group cleanup and trigger deadline tests.
+- Synthetic install/checksum/rollback/reinstall, plus end-to-end CLI offline,
+  recovery, missing-unit fail-open trigger and degraded-import tests.
+- The same CLI regression script passed against the permanently installed binary.
+- Installed user units passed `systemd-analyze verify --user`.
+- Real local/combined views succeeded without a reachable peer. Personal report
+  outputs and rollback hash evidence are stored only under the private XDG
+  codex-top data directory (`state/acceptance-ct001003`), not in Git.
+
+Recovery with a synthetic peer passed. A real offline-to-online Workshop transfer
+is explicitly **not verified** while the endpoint is unavailable/unconfirmed.
+Metadata schema v1, Go and the existing accounting rules are retained. CT-004,
+CT-005, richer history, cost accounting and Rust proposals remain deferred.
+
+## Historical checkpoint — 2026-12-05
+
+The sections below preserve the earlier decisions and handoff. Their statements
+that CT-001–003 were not started describe that date, not the current release.
+The 2026-12-10 user authorization superseded those limits only for CT-001–003 and
+brat-girl installation; AI LAB skills, Workshop installation and Head stay out of
+scope. Historical implementation checkpoint:
+`faecceaa39636a0c5ae3be075aa2a608254cc301`.
 
 ## Decisions and verified existing behavior
 
