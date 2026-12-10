@@ -16,6 +16,22 @@ integration into `main` and a normal, non-force push, not further runtime change
 Keep `feature/quota-finops` for continued development; the limitations documented
 below remain valid and are not silently reclassified as complete coverage.
 
+### Accepted main integration — 2026-12-10
+
+The approved work branch was merged without conflicts into the freshly fetched
+`origin/main` baseline in this isolated worktree. Merge commit:
+`84c395574a5c2c7819084088b302a55fdf854af8`. Fresh verification of the merged tree
+passed: `gofmt -l cmd internal` (clean), `go vet ./...`, uncached
+`go test -count=1 ./...`, separate temporary build, synthetic CLI
+offline/recovery/trigger/degraded-import/retention tests, synthetic
+install/checksum/rollback/reinstall, and static `systemd-analyze verify --user`
+of the repository units. Installation tests used temporary XDG/bin directories;
+no installed executable, private configuration, metadata, service or timer was
+changed by this integration task. The installed implementation remains
+`a64082c22c61a1ffa7613359da741684356c6d87` on both hosts. The development branch
+`feature/quota-finops` is retained unchanged for subsequent work. Publication
+uses normal fast-forward pushes without force; no runtime rollout accompanies it.
+
 Fetched `origin/main`; the clean worktree matched release baseline
 `57cb6a697402b5c375bceb4dce48c1971d427775` exactly. Work continued in the isolated
 `agents/genoptag-codex-top-pa-workshop-l-s-seneste` branch, not in another chat's
