@@ -25,34 +25,20 @@ func WriteExport(root string, d Dataset) (string, error) {
 	if err := d.Validate(); err != nil {
 		return "", err
 	}
-	dir := filepath.Join(root, "exports")
-	if err := os.MkdirAll(dir, 0700); err != nil {
-		return "", err
-	}
-	f, err := os.CreateTemp(dir, ".export-*")
-	if err != nil {
-		return "", err
-	}
-	defer os.Remove(f.Name())
-	err = json.NewEncoder(f).Encode(d)
-	if closeErr := f.Close(); err == nil {
-		err = closeErr
-	}
-	if err != nil {
-		return "", err
-	}
-	path := filepath.Join(dir, d.Source+".json")
-	return path, os.Rename(f.Name(), path)
+	path := filepath.Join(root, "exports", d.Source+".json")
+	return path, WritePrivateJSON(path, d)
 }
+
 func ReadImport(r io.Reader) (Dataset, error) {
 	var d Dataset
-	dec := json.NewDecoder(io.LimitReader(r, 128*1024*1024))
+	limited := &io.LimitedReader{R: r, N: 128*1024*1024 + 1}
+	dec := json.NewDecoder(limited)
 	dec.DisallowUnknownFields()
 	if err := dec.Decode(&d); err != nil {
 		return d, fmt.Errorf("invalid metadata export")
 	}
 	var extra any
-	if dec.Decode(&extra) != io.EOF {
+	if dec.Decode(&extra) != io.EOF || limited.N <= 0 {
 		return d, fmt.Errorf("trailing export data")
 	}
 	return d, d.Validate()

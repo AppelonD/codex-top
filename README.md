@@ -68,6 +68,24 @@ If your Codex data is stored somewhere else:
 CODEX_HOME=/path/to/.codex ./codex-top
 ```
 
+## Permanent installation and automatic synchronization
+
+See [operations and AI LAB integration contract](docs/operations.md) for
+version/checksum-verified user installation, rollback, private configuration,
+five-minute systemd user timer, offline recovery and the optional `--trigger`.
+
+```bash
+./scripts/install.sh
+codex-top --version
+# Configure the private peer as described in operations, then opt in:
+./scripts/install-timer.sh
+codex-top --status
+codex-top --combined
+```
+
+No peer installation, AI LAB skill edit or Linger change is performed by these
+commands. Automatic pulls read only the peer's already-exported metadata.
+
 ## Multi-host export and import
 
 Build a separate test binary without replacing an installed/older binary:
@@ -120,8 +138,9 @@ rsync -av --chmod=F600 -- 'USER@brat-girl:.local/share/codex-top/exports/brat-gi
 ./codex-top-test --source Workshop --combined
 ```
 
-Repeated copies/imports do not increase usage. Re-export before each transfer;
-no automatic sync, external API calls, database or background service is used.
+Repeated copies/imports do not increase usage. Re-export before manual transfers;
+optional automatic collection/pulls are described in the operations guide. No
+external API calls, database or application daemon is used.
 Do not commit either exports or imports. They remain personal usage metadata.
 
 ## Accounting semantics and limitations
@@ -179,7 +198,7 @@ permissions on existing/import directories too.
 `codex-top` reads Codex session files locally. It does not send prompts,
 responses, session content, authentication data, or telemetry anywhere.
 
-Exports are created only with `--export`. Combined mode reads private imports;
+Exports are created with `--export` or `--sync`. Combined mode reads private imports;
 ordinary display/watch does not write history. The legacy history file, if any,
 is left untouched. Generated binaries and runtime directories are Git-ignored.
 Never attach personal exports or raw session logs to public issues or PRs.
@@ -187,8 +206,9 @@ Never attach personal exports or raw session logs to public issues or PRs.
 ## Roadmap
 
 See [development status and future backlog](docs/development-status.md) for
-installation, private sync, optional AI LAB integration, context/compaction
-monitoring and the Go/Rust decision boundary. These are not implemented features.
+installation/sync status, optional AI LAB integration, context/compaction
+monitoring and the Go/Rust decision boundary. Context monitoring and compaction
+analysis remain unimplemented; Go is retained.
 
 The following ideas are planned, but are not available yet:
 
