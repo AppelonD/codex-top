@@ -1,7 +1,8 @@
 # codex-top — development status and future backlog
 
 Updated: 2026-12-10. Repository: `AppelonD/codex-top`.
-Active branch/upstream: `feature/quota-finops` / `origin/feature/quota-finops`.
+Release branch/upstream: `main` / `origin/main`.
+Retained development branch: `feature/quota-finops` (CT-004 and CT-005).
 
 ## Current handoff — CT-001–003 implemented; brat-girl installed
 
@@ -9,7 +10,8 @@ Implementation/source release: `6a619dd35dd32cc347fa745b20e2cc852ac82e6c`.
 See [operations and integration contract](operations.md) for precise commands,
 configuration, failure semantics and rollback. This handoff commit changes only
 this document; the installed binary deliberately identifies the implementation
-commit, not this later documentation checkpoint. No merge to main.
+commit, not this later documentation checkpoint. CT-001–003 are integrated into
+`main`; `feature/quota-finops` is retained locally and remotely for CT-004/005.
 
 - **CT-001:** permanent user-local executable installed on brat-girl, available on
   PATH, with source version, SHA256 manifest, atomic current/previous symlinks and
@@ -54,6 +56,60 @@ Recovery with a synthetic peer passed. A real offline-to-online Workshop transfe
 is explicitly **not verified** while the endpoint is unavailable/unconfirmed.
 Metadata schema v1, Go and the existing accounting rules are retained. CT-004,
 CT-005, richer history, cost accounting and Rust proposals remain deferred.
+
+## Main integration acceptance — 2026-12-10
+
+The user authorized merging `feature/quota-finops` into `main` and pushing without
+force. Before integration the working tree was clean, source/upstream matched,
+and current `origin/main` was fetched. No runtime/source changes were made to
+Head, Workshop, comfyui-api-server or AI LAB skills during this release task.
+
+Fresh regression verification (not cached acceptance from the previous task):
+
+- `gofmt -l cmd internal`: no formatting differences.
+- `go vet ./...` and `go test -count=1 ./...`: passed.
+- Separate temporary test binary build: passed; existing repo binaries unchanged.
+- Synthetic CLI offline/recovery/fail-open-trigger/degraded-import/retention tests:
+  passed, without using real peer SSH or systemd commands.
+- Synthetic installation, SHA256 check, rollback and reinstall: passed in isolated
+  temporary directories, without reinstalling the real user binary.
+- Actual installed service/timer definitions passed `systemd-analyze verify`.
+
+### Brat-girl installation at release acceptance
+
+Read-only re-verification confirmed the installed release is still
+`6a619dd35dd32cc347fa745b20e2cc852ac82e6c`, with a valid SHA256 manifest. The
+five-minute timer is enabled/active and calendar execution is observed. Linger
+remains `no`. No new installation or configuration edit was needed for merging.
+Actual status remains `peer-unavailable`; local export timestamps continue to
+advance, and there is no recorded successful automatic peer pull. This is not a
+successful end-to-end Workshop acceptance. Earlier real rollback evidence remains
+valid; that procedure was not repeated against the live installation in this task.
+
+### Outstanding Workshop acceptance — requires separate authorization/access
+
+- Confirm the existing reachable SSH endpoint, trusted host key, actual user and
+  private export path. Update private peer configuration only when established;
+  do not infer an address from the source label or bypass host-key checking.
+- Install the accepted Go release user-locally on Workshop; check source version,
+  binary SHA256, PATH, rollback and offline display. Preserve existing private
+  metadata/configuration and use stable `source_id=Workshop`.
+- Configure the reverse peer and explicitly opt in to its five-minute user timer.
+  Verify 0700 directories / 0600 files, status and user-manager lifecycle without
+  changing Linger. Brat-girl's timer does not install or trigger a remote exporter.
+- Demonstrate a real validated automatic pull in each direction and distinguish
+  transfer success from stale observation timestamps and incomplete coverage.
+- Compare both native reports using the same immutable export pair and evaluation
+  cutoff/day/timezone. Verify duplicate imports stay idempotent and totals obey
+  `total=input+output` and `input=cached+uncached`. Never sum account quotas/credits.
+- Demonstrate actual offline-to-online catch-up: collect metadata while isolated,
+  reconnect, retain last-good imports on failure and recover on subsequent timer
+  runs. The older manual sync and synthetic recovery tests are not a substitute
+  for this new automatic two-host acceptance.
+
+CT-003 remains only a trigger/contract in codex-top. Wiring AI LAB skills is not
+part of this merge or Workshop acceptance and would need separate authorization.
+Private counters, endpoints, reports and export snapshots remain outside Git.
 
 ## Historical checkpoint — 2026-12-05
 
