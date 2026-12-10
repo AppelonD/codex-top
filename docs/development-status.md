@@ -1,0 +1,295 @@
+# codex-top — development status and future backlog
+
+Updated: 2026-12-10. Repository: `AppelonD/codex-top`.
+Release branch/upstream: `main` / `origin/main`.
+Retained development branch: `feature/quota-finops` (CT-004 and CT-005).
+
+## Current handoff — CT-001–003 implemented; brat-girl installed
+
+Implementation/source release: `6a619dd35dd32cc347fa745b20e2cc852ac82e6c`.
+See [operations and integration contract](operations.md) for precise commands,
+configuration, failure semantics and rollback. This handoff commit changes only
+this document; the installed binary deliberately identifies the implementation
+commit, not this later documentation checkpoint. CT-001–003 are integrated into
+`main`; `feature/quota-finops` is retained locally and remotely for CT-004/005.
+
+- **CT-001:** permanent user-local executable installed on brat-girl, available on
+  PATH, with source version, SHA256 manifest, atomic current/previous symlinks and
+  rollback. Clean release checksum verified. Actual rollback to the provisional
+  working release and reinstall of the clean release both succeeded; hashes of
+  private exports/imports stayed unchanged and local display worked after rollback.
+  The existing repository binary was not overwritten.
+- **CT-002:** retained local metadata collection and bounded, validated SSH/rsync
+  pulls implemented. The five-minute persistent systemd user timer is enabled and
+  active on brat-girl, with an actual calendar-triggered job observed. It writes
+  local metadata before network attempts and preserves last-good peer imports.
+- **Live peer limitation:** the configured Workshop hostname is not resolvable
+  from brat-girl during verification. Actual status is `peer-unavailable`, not a
+  successful new transfer. The service exits nonzero as designed; the timer keeps
+  retrying, and local/combined display remains available. Confirm the existing SSH
+  endpoint/availability before claiming real peer recovery. No address, SSH trust
+  or authentication configuration has been guessed or created.
+- **CT-003:** `--trigger` dispatches the oneshot asynchronously with a bounded,
+  fail-open CLI contract. Real dispatch was verified. No AI LAB skill, helper,
+  hook or repository was modified or coupled to synchronization success.
+- **Scope:** only codex-top source and brat-girl's own installation/configuration
+  were changed. No installation or modification on Workshop or Head; no changes
+  in comfyui-api-server. Linger remains `no`, unchanged. A running user manager is
+  required; missed calendar runs catch up when it resumes. Fresh automatic peer
+  data still requires a separately authorized exporter/timer on that peer.
+
+Validation completed:
+
+- `gofmt`, `go vet ./...`, `go test ./...`, separate local binary build.
+- Synthetic offline/recovery, retained missing logs, duplicate/out-of-order and
+  partial/malformed/wrong-source/future peer data, private modes and concurrency.
+- Real subprocess timeout/group cleanup and trigger deadline tests.
+- Synthetic install/checksum/rollback/reinstall, plus end-to-end CLI offline,
+  recovery, missing-unit fail-open trigger and degraded-import tests.
+- The same CLI regression script passed against the permanently installed binary.
+- Installed user units passed `systemd-analyze verify --user`.
+- Real local/combined views succeeded without a reachable peer. Personal report
+  outputs and rollback hash evidence are stored only under the private XDG
+  codex-top data directory (`state/acceptance-ct001003`), not in Git.
+
+Recovery with a synthetic peer passed. A real offline-to-online Workshop transfer
+is explicitly **not verified** while the endpoint is unavailable/unconfirmed.
+Metadata schema v1, Go and the existing accounting rules are retained. CT-004,
+CT-005, richer history, cost accounting and Rust proposals remain deferred.
+
+## Main integration acceptance — 2026-12-10
+
+The user authorized merging `feature/quota-finops` into `main` and pushing without
+force. Before integration the working tree was clean, source/upstream matched,
+and current `origin/main` was fetched. No runtime/source changes were made to
+Head, Workshop, comfyui-api-server or AI LAB skills during this release task.
+
+Fresh regression verification (not cached acceptance from the previous task):
+
+- `gofmt -l cmd internal`: no formatting differences.
+- `go vet ./...` and `go test -count=1 ./...`: passed.
+- Separate temporary test binary build: passed; existing repo binaries unchanged.
+- Synthetic CLI offline/recovery/fail-open-trigger/degraded-import/retention tests:
+  passed, without using real peer SSH or systemd commands.
+- Synthetic installation, SHA256 check, rollback and reinstall: passed in isolated
+  temporary directories, without reinstalling the real user binary.
+- Actual installed service/timer definitions passed `systemd-analyze verify`.
+
+### Brat-girl installation at release acceptance
+
+Read-only re-verification confirmed the installed release is still
+`6a619dd35dd32cc347fa745b20e2cc852ac82e6c`, with a valid SHA256 manifest. The
+five-minute timer is enabled/active and calendar execution is observed. Linger
+remains `no`. No new installation or configuration edit was needed for merging.
+Actual status remains `peer-unavailable`; local export timestamps continue to
+advance, and there is no recorded successful automatic peer pull. This is not a
+successful end-to-end Workshop acceptance. Earlier real rollback evidence remains
+valid; that procedure was not repeated against the live installation in this task.
+
+### Outstanding Workshop acceptance — requires separate authorization/access
+
+- Confirm the existing reachable SSH endpoint, trusted host key, actual user and
+  private export path. Update private peer configuration only when established;
+  do not infer an address from the source label or bypass host-key checking.
+- Install the accepted Go release user-locally on Workshop; check source version,
+  binary SHA256, PATH, rollback and offline display. Preserve existing private
+  metadata/configuration and use stable `source_id=Workshop`.
+- Configure the reverse peer and explicitly opt in to its five-minute user timer.
+  Verify 0700 directories / 0600 files, status and user-manager lifecycle without
+  changing Linger. Brat-girl's timer does not install or trigger a remote exporter.
+- Demonstrate a real validated automatic pull in each direction and distinguish
+  transfer success from stale observation timestamps and incomplete coverage.
+- Compare both native reports using the same immutable export pair and evaluation
+  cutoff/day/timezone. Verify duplicate imports stay idempotent and totals obey
+  `total=input+output` and `input=cached+uncached`. Never sum account quotas/credits.
+- Demonstrate actual offline-to-online catch-up: collect metadata while isolated,
+  reconnect, retain last-good imports on failure and recover on subsequent timer
+  runs. The older manual sync and synthetic recovery tests are not a substitute
+  for this new automatic two-host acceptance.
+
+CT-003 remains only a trigger/contract in codex-top. Wiring AI LAB skills is not
+part of this merge or Workshop acceptance and would need separate authorization.
+Private counters, endpoints, reports and export snapshots remain outside Git.
+
+## Historical checkpoint — 2026-12-05
+
+The sections below preserve the earlier decisions and handoff. Their statements
+that CT-001–003 were not started describe that date, not the current release.
+The 2026-12-10 user authorization superseded those limits only for CT-001–003 and
+brat-girl installation; AI LAB skills, Workshop installation and Head stay out of
+scope. Historical implementation checkpoint:
+`faecceaa39636a0c5ae3be075aa2a608254cc301`.
+
+## Decisions and verified existing behavior
+
+- **Keep the functioning Go implementation.** No Go-to-Rust migration, rewrite,
+  new language selection, installation or runtime change is authorized.
+- codex-top and AI LAB remain **independent repositories**. AI LAB records only
+  a handoff pointer and integration boundary; codex-top owns this backlog.
+- Existing architecture is a Go CLI with separate log parsing, usage/ledger,
+  configuration/history and output packages. Version-1 exports/imports already
+  support private multi-host metadata with validation, stable pseudonymous IDs,
+  duplicate/fork-prefix suppression and atomic local exports. Manual SSH/rsync
+  transfer is documented; automatic transfer is not implemented.
+- Exports and pseudonyms are **private**, not anonymized public data. No prompts,
+  responses, raw logs, authentication, session records or private measurements in
+  Git. Synthetic fixtures only. No private-data copy into the AI LAB repository.
+
+Review sources: [README](../README.md), [event types](../internal/codexlog/event.go),
+[reader](../internal/codexlog/reader.go), [ledger schema](../internal/ledger/model.go)
+and the existing ledger/output tests. Tracked documentation is currently the
+README; its existing roadmap and limitations remain open, not silently replaced.
+No tracked Rust discussion/ADR or Rust-related commit was found in the available
+checkout/history. Historical chat-only Rust proposals cannot be reliably recovered
+from this source review; recover any original notes before claiming a prior
+architecture decision. Do not copy raw conversations into Git.
+
+## Future tasks — documented only, not started
+
+### CT-001 — Permanent installation on Workshop and brat-girl
+
+Plan reproducible, version/checksum-verified installation on both peers, recording
+source/build version and rollback to the previous working Go binary. Review the
+current Go toolchain prerequisite and choose user-level paths only in that future
+task; do not make a temporary acceptance-test checkout a permanent installation.
+Preserve private data and existing configuration. Verify offline startup and
+capabilities on each host. **No installation performed by this checkpoint.**
+
+### CT-002 — Automatic secure private metadata synchronization
+
+Build on existing allowlisted export/import contracts and existing SSH trust,
+not copying `CODEX_HOME`, raw session logs or credentials. Decide an explicit
+opt-in transport/trigger, host identities, atomic replacement and freshness/conflict
+policy. Preserve mode 0700 directories / 0600 files, schema/size validation and
+idempotent duplicate suppression. Handle offline peers, partial transfers and
+stale imports visibly. Test with synthetic duplicate/fork/out-of-order/malformed
+fixtures. No automatic synchronizer, daemon, keys or transport choice implemented.
+
+### CT-003 — Optional non-blocking AI LAB start/handoff integration
+
+Future integration with `$ailab-start` and `$ailab-handoff` must be **optional and
+non-blocking**: absent codex-top, missing data, offline peers or bounded command
+failure may produce a clear informational warning, never block AI LAB startup,
+Git portability checks, handoff or production safety. Reuse an explicit codex-top
+CLI contract rather than importing its source or storing metadata in AI LAB.
+Private sync success/failure must be reported separately from Git handoff success.
+Agree the contract here first; any AI LAB skill/helper change is a separately
+approved task in AI LAB. No hooks or dependencies are added now.
+
+### CT-004 — Context-window monitoring per agent/session
+
+Investigate observable per-agent/session context capacity, occupied tokens,
+utilization and observation time/source, separately from cumulative usage, quota,
+cached-input and billing counters. Verify CLI versus VS Code data availability;
+never infer current occupancy from cumulative token totals or assume one global
+capacity. Missing attribution/capacity must be unavailable/unknown, not invented.
+Support changing capacities and stale observations; protect identities privately.
+The current token payload/ledger does not expose a context/compaction model.
+
+### CT-005 — Context-compaction observations
+
+Investigate reliable events/fields before implementation. Proposed measurements:
+
+- Capacity and tokens before/after, with attribution/source and observation times.
+- Utilization before/after: `100 * occupied / capacity` when capacity is known.
+- Released context: `before - after`; reduction: `100 * (before-after) / before`.
+- Compression ratio: `before / after`, only for a valid positive denominator.
+- Start/end event timestamps and duration **only when the source supports them**.
+  A before/after observation interval is not the true compaction duration.
+
+Distinguish explicit compaction events from suspected occupancy drops, model/
+capacity changes, new sessions and missing data; do not count cumulative usage
+reductions as freed context. Preserve rounding/uncertainty and unknown fields.
+Use synthetic examples for tests; validate zero denominators, event ordering,
+repeat/import deduplication, capacity changes and concurrent agents.
+
+A user-reported VS Code compaction observation was preserved in a private local
+note outside Git, including displayed values and a bounded observation interval.
+It is not a verified parser contract or a universal context capacity. Exact
+measurements and session data are intentionally absent here. The note was initially
+local-only; the later authorized manual transfer is recorded below. Automated
+peer synchronization has not been implemented or exercised.
+
+## Rust — historical considerations versus future proposals
+
+**Decided now:** retain Go and the working package architecture. There is no
+verified decision to migrate, select Rust for a component or change the native
+interface. The user recalls earlier Rust architecture/use-case discussions, but
+no preserved project source was found to substantiate their detailed conclusions.
+Recover and classify original decisions/proposals first rather than inventing them.
+
+**Investigation areas, not decisions:** identify what practical requirement Rust
+would solve, if any; compare maintainability, parsing/ledger correctness, deployment
+and measured resource needs with the current Go implementation. Keep CLI, domain
+accounting, private transport and rendering boundaries explicit. Any language
+comparison must preserve privacy, import/schema compatibility and accounting
+semantics. No performance or safety improvement is assumed from language alone.
+
+**Future proposals only:** an optional isolated prototype or specialized component
+could be evaluated if an actual requirement justifies it; possible evaluation
+areas include log/event ingestion, reusable accounting core or interactive TUI.
+These are candidate study areas, not recovered historical choices or approved work.
+No Rust toolchain, crates, FFI boundary, migration plan or implementation is selected.
+Synthetic contract/parity tests and a reversible benchmark plan would precede any
+separately approved experiment. Retaining Go may remain the final outcome.
+
+## Existing roadmap / residual items preserved
+
+- CSV history export, per-model usage, optional interactive TUI, detailed trends.
+- Advanced history is deferred; the legacy history file remains untouched.
+- No account-selection UI yet; source IDs are labels, not trusted host identity.
+- Credits observations do not establish billed usage/payment attribution.
+- Incomplete/stale/conflicting observations and missing logs remain visible.
+
+## Validation and precise continuation
+
+Documentation/source review only. No Go/Rust code changed and no new tests, build,
+installation, sync, runtime, telemetry collector or service command was run.
+Review documentation diff and Git privacy before the normal commit/push. Existing
+ignored `codex-top-test` in the temporary acceptance checkout is not committed,
+installed, replaced or certified portable by this checkpoint.
+
+For the next session: fetch this repository's `feature/quota-finops` normally,
+read this file and the README. Restore access to any private observation through
+an explicitly authorized private channel (not Git); locate original Rust notes if
+available. Await task-specific approval before CT-001–005 or Rust investigation.
+The next AI LAB handoff must mention these open tasks and the independent codex-top
+checkpoint; it must not claim private-note synchronization succeeded.
+
+
+## Closing handoff — manual private sync completed (2026-12-05)
+
+The user separately authorized one **manual** SSH/rsync export/import operation,
+not installation, automation, code changes or a language migration. Used the
+existing Go test binaries on Workshop and brat-girl; no permanent binary changed.
+
+- Fresh per-host allowlisted exports retained as an immutable common input pair.
+  Both native importers produced identical token/quota/credit report bodies
+  (excluding evaluation-clock heading), with matching export hashes. The empty
+  local session source in the frozen checks prevents ongoing session writes from
+  changing the compared snapshot; ordinary combined mode also succeeds on both.
+- Repeated imports of each exact source snapshot leave accounting unchanged on
+  both hosts. Verified total=input+output, input=cached+uncached and cache-hit
+  ratios. Quotas/credits use latest observations, never a sum across machines.
+- Both sources report incomplete coverage; the peer's last usage observation is
+  stale. Fresh export/transfer does not make old observations fresh or recover
+  absent logs. Live totals after the common snapshot can legitimately differ.
+- The private compaction note is now on **both hosts**, hash-identical, mode0600.
+  Private exports/imports, frozen reports and validation evidence remain under
+  each user's XDG codex-top data directory (`handoff-20261205`); no exact counters,
+  quota/credit values, raw logs or session data are committed here.
+- One diagnostic assertion initially expected a cross-source display warning
+  for same-source duplicate imports. Source review showed the warning applies
+  only across sources. The corrected numeric duplicate check passed on both;
+  no application change or new Go build/test suite was needed.
+
+Git/source portability and private synchronization are independent outcomes.
+This documentation checkpoint is pushed on `feature/quota-finops`; brat-girl's
+existing source checkout was not pulled/switched or installed by the sync task.
+On the next codex-top development session, cleanly fetch/fast-forward that same
+branch before reading this status. Existing ignored temporary binaries are not
+part of Git portability; source is recoverable from the remote.
+
+CT-001–005 and all Rust proposals remain **not started**; manual sync is not an
+automatic sync implementation or AI LAB skill integration. Next: read this status
+and await a separately scoped task. Preserve Go and existing accounting/privacy.

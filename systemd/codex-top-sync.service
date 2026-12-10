@@ -1,0 +1,11 @@
+[Unit]
+Description=Collect local Codex metadata and pull configured peer
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/codex-top --sync
+WorkingDirectory=%h
+UMask=0077
+TimeoutStartSec=45
+KillMode=control-group
+NoNewPrivileges=true

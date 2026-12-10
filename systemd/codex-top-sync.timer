@@ -1,0 +1,11 @@
+[Unit]
+Description=Collect and synchronize Codex metadata every five minutes
+
+[Timer]
+OnCalendar=*-*-* *:00/5:00
+Persistent=true
+AccuracySec=15s
+Unit=codex-top-sync.service
+
+[Install]
+WantedBy=timers.target

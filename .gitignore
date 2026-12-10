@@ -1,0 +1,15 @@
+# Local binaries and private runtime metadata
+/codex-top
+/codex-top-test
+/bin/
+exports/
+imports/
+history.jsonl
+*.test
+# Private installation/sync state if XDG data is redirected into the checkout
+/state/
+/releases/
+/current
+/previous
+/install.lock
+/config.json
