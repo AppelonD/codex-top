@@ -151,9 +151,14 @@ func TestLockAndLocalOnly(t *testing.T) {
 func TestTransportAndConfiguration(t *testing.T) {
 	c := testConfig()
 	args := strings.Join(rsyncArgs(*c.Peer, "destination"), " ")
-	for _, v := range []string{"StrictHostKeyChecking=yes", "BatchMode=yes", "UpdateHostKeys=no", "--protect-args", "--max-size=128m", "--timeout=10", "peer:.local/share"} {
+	for _, v := range []string{"StrictHostKeyChecking=yes", "BatchMode=yes", "UpdateHostKeys=no", "--max-size=128m", "--timeout=10", "peer:.local/share"} {
 		if !strings.Contains(args, v) {
 			t.Fatalf("missing security option %s", v)
+		}
+	}
+	for _, arg := range rsyncArgs(*c.Peer, "destination") {
+		if arg == "--protect-args" || arg == "--secluded-args" || arg == "-s" {
+			t.Fatal("secluded arguments bypass restricted server path inspection")
 		}
 	}
 	for _, host := range []string{"-oProxyCommand=bad", "peer;bad", "peer\nbad"} {
@@ -163,7 +168,7 @@ func TestTransportAndConfiguration(t *testing.T) {
 			t.Fatal("unsafe host accepted")
 		}
 	}
-	for _, path := range []string{"../exports/peer.json", "/exports/other.json", "/exports/peer.json;bad", "/space path/peer.json"} {
+	for _, path := range []string{"../exports/peer.json", "/exports/other.json", "/exports/peer.json;bad", "/space path/peer.json", "/$(id)/peer.json", "/`id`/peer.json", "/exports/*/peer.json", "/exports\n/peer.json", "-option/peer.json"} {
 		c := testConfig()
 		c.Peer.ExportPath = path
 		if c.Validate() == nil {

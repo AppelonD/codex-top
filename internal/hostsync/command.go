@@ -18,7 +18,10 @@ func decodeStatus(r io.Reader, s *Status) error {
 }
 func rsyncArgs(p Peer, dest string) []string {
 	ssh := "ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o UpdateHostKeys=no -o ConnectTimeout=5 -o ConnectionAttempts=1 -o ServerAliveInterval=5 -o ServerAliveCountMax=1 -o ControlMaster=no -o ControlPath=none"
-	return []string{"--protect-args", "--max-size=128m", "--timeout=10", "--chmod=F600", "-e", ssh, "--", p.Host + ":" + p.ExportPath, dest}
+	// Config.Validate permits no shell syntax or whitespace in host/path. Keep
+	// remote arguments visible to a forced read-only rrsync command: secluded
+	// arguments (--protect-args/-s) prevent its path checks and are rejected.
+	return []string{"--max-size=128m", "--timeout=10", "--chmod=F600", "-e", ssh, "--", p.Host + ":" + p.ExportPath, dest}
 }
 func FetchRsync(ctx context.Context, p Peer, dest string) error {
 	cmd := exec.CommandContext(ctx, "rsync", rsyncArgs(p, dest)...)
