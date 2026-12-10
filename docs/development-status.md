@@ -4,7 +4,90 @@ Updated: 2026-12-10. Repository: `AppelonD/codex-top`.
 Release branch/upstream: `main` / `origin/main`.
 Retained development branch: `feature/quota-finops` (CT-004 and CT-005).
 
-## Current handoff — CT-001–003 implemented; brat-girl installed
+## Current handoff — Workshop CT-001/002 acceptance (2026-12-10)
+
+Fetched `origin/main`; the clean worktree matched release baseline
+`57cb6a697402b5c375bceb4dce48c1971d427775` exactly. Work continued in the isolated
+`agents/genoptag-codex-top-pa-workshop-l-s-seneste` branch, not in another chat's
+checkout. Implementation installed on **both** hosts:
+`a64082c22c61a1ffa7613359da741684356c6d87`. Later documentation commits do not
+change the embedded installed version. Keep Go, schema v1 and the existing ledger;
+no database, application daemon or AI LAB dependency was added.
+
+### Installation and automatic collection
+
+- Workshop now has a permanent `~/.local/bin/codex-top`, backed by an atomic
+  versioned release/current/previous installation. PATH and source version work,
+  and SHA256 manifests verify. Existing private metadata/configuration and stable
+  source IDs (`Workshop`, `brat-girl`) are retained.
+- Actual Workshop rollback to the clean main-baseline binary, offline display
+  and reinstall of the accepted release passed. Private export/import hashes
+  stayed unchanged throughout rollback. Brat-girl's previous installed release
+  is retained; its source checkout was not switched or modified.
+- Both persistent five-minute systemd user timers are enabled/active. Real
+  calendar-triggered execution was observed on both hosts at 18:20 CET. Linger
+  remains `no`; an active user manager is still required. No root unit, firewall,
+  global network configuration, root installation or new agent automation exists.
+
+### Secure two-host transport and accounting
+
+- Both directions have completed real, validated SSH/rsync pulls. The former
+  reverse peer could not resolve and its existing login keys could not sign
+  unattended. Operator provisioning added a dedicated reverse key, pinned the
+  locally verified Workshop host key and configured an explicit private SSH
+  alias. The new key is source-address restricted, disables shell/forwarding and
+  forces the distribution-provided `rrsync -ro` against only the metadata export
+  directory. Existing login keys/configuration were preserved/backed up.
+- A minimal Go transport fix removes `--protect-args`, which `rrsync` rejects
+  because it hides the requested path. Strict host/path validation remains;
+  option-leading paths are now explicitly rejected. Actual shell execution,
+  parent-directory access and uploads were rejected by the restricted key.
+- Both installed native CLIs produced identical frozen report bodies. A temporary
+  native Go ledger evaluator from this exact source also produced byte-identical
+  reports/JSON on both hosts at one explicit cutoff, using the same immutable
+  metadata pair. Repeated rsync copies and same-source duplicate imports left
+  every report field unchanged. Totals satisfy `total=input+output`,
+  `input=cached+uncached`, valid reasoning/cache subsets and source-sum equality;
+  quotas/credits are selected observations, never sums.
+- Both hosts are NTP-synchronized in `Europe/Copenhagen` (CET, UTC+1). The daily
+  boundary is local midnight, not UTC midnight. A transfer/export timestamp is
+  not an observation timestamp and cannot repair incomplete coverage.
+
+### Offline/recovery evidence and remaining limitations
+
+- A controlled real transport outage was injected on **both** hosts by temporarily
+  pointing only codex-top's peer at a closed SSH port. This was not a physical
+  power-off or global network outage. The actual user services failed visibly
+  with `peer-unavailable`; local exports advanced, last-good import hashes and
+  last-success times stayed unchanged, and combined display remained available.
+- Exact working configuration was restored before the next ordinary five-minute
+  tick. Both ordinary timers triggered at 18:25:12 CET and finished successfully
+  at 18:25:17 CET, without manual recovery sync calls. Status returned to `ok`,
+  exports advanced and each host received a later peer export, including metadata
+  collected during the outage. Subsequent repeated real pulls were checked
+  separately from ongoing local activity.
+- Exports/imports/configuration remain private (0700 directories, 0600 JSON/key/
+  trust files). Personal snapshots, counters, quota/credit values, endpoint/key
+  details, reports, rollback evidence and the temporary evaluator are stored only
+  in each host's private XDG `codex-top/state/acceptance-ct001002-20261210` area,
+  never Git. Only allowlisted metadata crosses the synchronization boundary.
+- The explicit private LAN endpoint/source-address restrictions need operator
+  review if addressing changes. Missing logs remain unrecoverable; retained
+  incomplete/stale/conflicting observations remain visible. Fresh transfer
+  success does not imply fresh peer usage. No automatic pruning was introduced.
+- CT-003 remains an optional CLI trigger contract only. CT-004/005, Rust, richer
+  history, billed-cost attribution and AI LAB wiring remain deferred. No changes
+  in comfyui-api-server, AI LAB skills or on Head.
+
+Validation: `go vet ./...`, uncached `go test -count=1 ./...`, installed-binary
+CLI regression, synthetic installer/rollback/reinstall, real Workshop rollback,
+unit verification, actual two-way private pulls, negative SSH authorization tests,
+same-cutoff native parity/deduplication and real offline retention checks passed.
+See [operations](operations.md) for lifecycle and rollback commands. The earlier
+handoffs/checklists below are historical and superseded only for this authorized
+Workshop/peer acceptance scope.
+
+## Previous handoff — CT-001–003 implemented; brat-girl installed
 
 Implementation/source release: `6a619dd35dd32cc347fa745b20e2cc852ac82e6c`.
 See [operations and integration contract](operations.md) for precise commands,
