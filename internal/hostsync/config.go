@@ -33,7 +33,7 @@ func (c Config) Validate() error {
 	}
 	if p := c.Peer; p != nil {
 		// Deliberately narrow SSH alias and path syntax; never execute a shell locally.
-		if !hostPattern.MatchString(p.Host) || !ledger.ValidSource(p.Source) || p.Source == c.Source || !pathPattern.MatchString(p.ExportPath) || strings.Contains(p.ExportPath, " ") || !strings.HasSuffix(p.ExportPath, "/"+p.Source+".json") {
+		if !hostPattern.MatchString(p.Host) || !ledger.ValidSource(p.Source) || p.Source == c.Source || !pathPattern.MatchString(p.ExportPath) || strings.HasPrefix(p.ExportPath, "-") || strings.Contains(p.ExportPath, " ") || !strings.HasSuffix(p.ExportPath, "/"+p.Source+".json") {
 			return fmt.Errorf("invalid peer configuration")
 		}
 		for _, part := range strings.Split(p.ExportPath, "/") {

@@ -84,6 +84,21 @@ Git as transport. SSH is non-interactive, requires an already trusted host key,
 disables host-key updates, and has bounded connection/transfer timeouts. No keys,
 SSH trust or remote installations are created automatically.
 
+For unattended pulls, an operator can provision a dedicated SSH key with
+`restrict,command=".../rrsync -ro /absolute/export-directory"` on the exporting
+host, using its distribution-provided `rrsync` helper. Pin the host key through
+an independently trusted channel, retain strict checking, and use an explicit
+SSH alias/identity. With that restricted root, configure the peer export path as
+`./source-id.json`. Back up existing configuration; do not replace login keys or
+grant access to raw sessions. Provisioning is not performed by codex-top.
+
+The transport deliberately does not use rsync's `--protect-args`/`-s`: those
+secluded arguments hide the requested path from `rrsync`, which rejects them.
+Configuration accepts only narrow host/path characters, no whitespace, shell
+expansion, parent traversal or option-leading paths. These restrictions are
+required for compatibility with read-only forced commands; do not relax them
+to accommodate arbitrary remote paths.
+
 Received files are staged privately, schema/size/source/clock checked and merged
 with retained peer observations before atomic publication. Partial, malformed,
 wrong-source or failed transfers leave the last-good import intact. Older
