@@ -1,8 +1,38 @@
 # codex-top — development status and future backlog
 
-Updated: 2026-12-10. Repository: `AppelonD/codex-top`.
+Updated: 2026-12-11. Repository: `AppelonD/codex-top`.
 Release branch/upstream: `main` / `origin/main`.
 Retained development branch: `feature/quota-finops` (CT-004 and CT-005).
+
+## CT-008 development checkpoint — Unified Session Metadata (2026-12-11)
+
+Branch: `feature/ct008-session-metadata`, created from freshly fetched main
+`84fce9770c697237f581cf056f059739ecee95eb`. Existing feature branches are preserved.
+This checkpoint is implemented/tested but awaits approval; it is not merged into
+main, installed, deployed or connected to active synchronization.
+
+See [CT-008 model, accounting and compatibility](unified-session-metadata.md).
+The Go-only `internal/sessionmeta` foundation preserves pseudonymous session,
+turn/parent/root/response attribution, native versus legacy counter streams,
+agent/guardian self/inclusive usage, context capacities/unknown occupancy,
+actual compaction versus history markers, tool spans/explicit wait, account
+observations and measurement provenance. Strict schema v2 has a validated v1
+upgrade path and a separate explicit shadow export; existing v1 runtime paths,
+formats, configuration and collection/sync behavior remain unchanged.
+
+Fresh synthetic regression tests and the existing CLI tests passed. A separate
+local test binary was read-only checked against the established private morning
+baseline: token components and totals for all four sessions, guardian split,
+response/turn counts, capacity, compaction-marker distinction, tool/command spans,
+command duration and all explicit sleeps matched. No private raw data, counters,
+reports, IDs or snapshots are included in Git or exported by that check.
+
+CT-008 is the shared foundation for CT-004, CT-005 and future CT-006/007 views;
+those consumers are not declared complete by this infrastructure checkpoint.
+The accepted CT-001/002 installation and timer on brat-girl are not upgraded or
+reconfigured. No changes were made to Workshop, Head, AI LAB skills or
+comfyui-api-server. Go, the existing ledger, privacy and the no-database/no-new-
+service architecture are retained. Next step: approval/review, not rollout.
 
 ## Current handoff — Workshop CT-001/002 acceptance (2026-12-10)
 

@@ -28,13 +28,24 @@ func main() {
 	statusMode := flag.Bool("status", false, "show private synchronization status without network access")
 	trigger := flag.Bool("trigger", false, "queue background sync; informational/fail-open")
 	showVersion := flag.Bool("version", false, "show build/source version")
+	metadata := flag.Bool("session-metadata", false, "opt-in unified session metadata view; no sync or state writes")
+	metadataJSON := flag.Bool("metadata-json", false, "print unified analysis as JSON")
+	metadataExport := flag.Bool("metadata-export", false, "explicitly write a shadow schema-v2 export (never active sync files)")
+	since := flag.String("since", "", "unified analysis start (RFC3339 with offset)")
+	until := flag.String("until", "", "unified analysis end (RFC3339 with offset)")
+	var metadataImports, metadataIDs []string
+	flag.Func("metadata-import", "read an additional v1/v2 metadata snapshot (repeatable)", func(s string) error { metadataImports = append(metadataImports, s); return nil })
+	flag.Func("metadata-session", "select a pseudonymous session ID (repeatable)", func(s string) error { metadataIDs = append(metadataIDs, s); return nil })
 	flag.Parse()
+	if !*metadata && (*metadataJSON || *metadataExport || *since != "" || *until != "" || len(metadataImports) > 0 || len(metadataIDs) > 0) {
+		fatal(fmt.Errorf("metadata options require --session-metadata"))
+	}
 	if flag.NArg() != 0 {
 		fatal(fmt.Errorf("unexpected positional arguments"))
 	}
 
 	modes := 0
-	for _, v := range []bool{*syncMode, *statusMode, *trigger, *showVersion} {
+	for _, v := range []bool{*syncMode, *statusMode, *trigger, *showVersion, *metadata} {
 		if v {
 			modes++
 		}
@@ -78,6 +89,12 @@ func main() {
 	dataHome, err := ledger.DataHome()
 	if err != nil {
 		fatal(err)
+	}
+	if *metadata {
+		if e := runMetadata(home, dataHome, cfg.Source, *since, *until, metadataImports, metadataIDs, *metadataJSON, *metadataExport); e != nil {
+			fatal(e)
+		}
+		return
 	}
 	if *statusMode {
 		s, e := hostsync.ReadStatus(dataHome)
