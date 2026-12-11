@@ -203,10 +203,11 @@ ordinary display/watch does not write history. The legacy history file, if any,
 is left untouched. Generated binaries and runtime directories are Git-ignored.
 Never attach personal exports or raw session logs to public issues or PRs.
 
-## CT-008 development preview
+## CT-008 — accepted metadata foundation
 
 The opt-in [unified session metadata foundation](docs/unified-session-metadata.md)
-adds native request/turn attribution, guardian separation, context/compaction
+is COMPLETED / ACCEPTED as a development foundation and adds native request/turn
+attribution, guardian separation, context/compaction
 metadata and tool spans. It has a v1 compatibility reader and an explicit,
 private shadow schema-v2 export. It does not upgrade the installed application
 or change the active v1 synchronization stream. See the document for preview
@@ -218,6 +219,12 @@ See [development status and future backlog](docs/development-status.md) for
 installation/sync status, optional AI LAB integration, context/compaction
 monitoring and the Go/Rust decision boundary. Context monitoring and compaction
 analysis remain unimplemented; Go is retained.
+
+- **CT-008 — COMPLETED / ACCEPTED:** unified metadata foundation, opt-in schema v2
+  and v1 compatibility. Merged into main; no installation or active-sync rollout.
+- **CT-004/005/006/007 — not implemented:** context/compaction and future session/
+  activity consumers remain separately scoped work; metadata support is not their
+  completed implementation.
 
 The following ideas are planned, but are not available yet:
 

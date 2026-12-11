@@ -2,7 +2,10 @@
 
 Development foundation for CT-004/005 and future CT-006/007 consumers. Go standard
 library only; no database, service, installation, activity classifier or runtime
-sync change. CT-008 is opt-in and awaits approval on its own development branch.
+sync change. CT-008 is **COMPLETED / ACCEPTED** as a development foundation
+(2026-12-11), merged into main and still opt-in. Acceptance is not runtime rollout;
+the development branch is retained. CT-004/005/006/007 consumer implementation
+has not started.
 
 ## Boundaries
 

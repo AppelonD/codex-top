@@ -4,12 +4,14 @@ Updated: 2026-12-11. Repository: `AppelonD/codex-top`.
 Release branch/upstream: `main` / `origin/main`.
 Retained development branch: `feature/quota-finops` (CT-004 and CT-005).
 
-## CT-008 development checkpoint — Unified Session Metadata (2026-12-11)
+## CT-008 — COMPLETED / ACCEPTED (2026-12-11)
 
 Branch: `feature/ct008-session-metadata`, created from freshly fetched main
 `84fce9770c697237f581cf056f059739ecee95eb`. Existing feature branches are preserved.
-This checkpoint is implemented/tested but awaits approval; it is not merged into
-main, installed, deployed or connected to active synchronization.
+The user accepted CT-008 as the completed development foundation. It is merged
+into main with merge commit `fec42cd` (implementation `b138666`). This acceptance
+does not authorize installation, deployment or switching active synchronization
+to schema v2. Both existing development branches are retained locally/remotely.
 
 See [CT-008 model, accounting and compatibility](unified-session-metadata.md).
 The Go-only `internal/sessionmeta` foundation preserves pseudonymous session,
@@ -32,7 +34,16 @@ those consumers are not declared complete by this infrastructure checkpoint.
 The accepted CT-001/002 installation and timer on brat-girl are not upgraded or
 reconfigured. No changes were made to Workshop, Head, AI LAB skills or
 comfyui-api-server. Go, the existing ledger, privacy and the no-database/no-new-
-service architecture are retained. Next step: approval/review, not rollout.
+service architecture are retained. CT-004/005/006/007 remain unimplemented as
+consumer features; this acceptance covers only their shared metadata foundation.
+
+Post-merge verification passed on main: clean `gofmt -l cmd internal`,
+`go vet ./...`, uncached `go test -count=1 ./...`, a separate temporary binary
+build, the CT-008 CLI v1/v2/privacy/dedup/shadow-isolation tests and the existing
+CLI offline/recovery/trigger/degraded-import/retention tests. CLI fixtures and
+exports were synthetic and temporary. No installed executable, live session
+file, active v1 synchronization path, configuration, service or timer changed.
+The current roadmap marks CT-008 complete without starting CT-004/005/006/007.
 
 ## Current handoff — Workshop CT-001/002 acceptance (2026-12-10)
 
