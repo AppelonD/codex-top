@@ -14,6 +14,13 @@ with checksum verification, previous release retained and real rollback/reinstal
 verification. Installed context, watch, JSON and existing dashboard commands are
 checked locally without retaining private reports in Git.
 
+The existing five-minute timer remains enabled/active and exports/imports remain
+schema v1. At rollout verification the peer was unavailable: local collection
+continued, with the last successful peer pull retained. This is not a new
+Workshop connectivity acceptance. The full local `--context` scan required about
+one minute; the watch interval is not a five-second end-to-end freshness guarantee
+when scanning takes longer. No scan optimization is included in this release.
+
 The existing five-minute timer and active v1 synchronization remain unchanged.
 No v2 synchronization, CT-006/007 implementation, Workshop/Head rollout or AI LAB
 changes are included. Workshop remains on its previous accepted release pending

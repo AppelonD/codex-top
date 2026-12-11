@@ -209,8 +209,8 @@ The opt-in [unified session metadata foundation](docs/unified-session-metadata.m
 is COMPLETED / ACCEPTED as a development foundation and adds native request/turn
 attribution, guardian separation, context/compaction
 metadata and tool spans. It has a v1 compatibility reader and an explicit,
-private shadow schema-v2 export. It does not upgrade the installed application
-or change the active v1 synchronization stream. See the document for preview
+private shadow schema-v2 export. The brat-girl main installation includes this
+foundation without changing active v1 synchronization. See the document for
 commands, quality semantics and remaining limitations.
 
 ## CT-004 / CT-005 — COMPLETED / ACCEPTED
@@ -219,7 +219,8 @@ The read-only [context/compaction monitor](docs/context-compaction-monitoring.md
 adds a compact `--context` view, watch mode and timestamped history using CT-008.
 Actual occupancy is explicitly unknown when native measurements are unavailable;
 request input is never presented as occupancy. Available local compaction item
-spans are distinguished from internal compaction duration. Accepted on main; brat-girl uses the versioned user installation with rollback.
+spans are distinguished from internal compaction duration. Accepted on main;
+brat-girl uses the versioned user installation with rollback.
 Active synchronization remains v1; Workshop is updated separately.
 
 ## Roadmap
