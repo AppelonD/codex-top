@@ -213,18 +213,29 @@ private shadow schema-v2 export. It does not upgrade the installed application
 or change the active v1 synchronization stream. See the document for preview
 commands, quality semantics and remaining limitations.
 
+## CT-004 / CT-005 development preview
+
+The read-only [context/compaction monitor](docs/context-compaction-monitoring.md)
+adds a compact `--context` view, watch mode and timestamped history using CT-008.
+Actual occupancy is explicitly unknown when native measurements are unavailable;
+request input is never presented as occupancy. Available local compaction item
+spans are distinguished from internal compaction duration. This branch is not
+installed or connected to active synchronization.
+
 ## Roadmap
 
 See [development status and future backlog](docs/development-status.md) for
 installation/sync status, optional AI LAB integration, context/compaction
-monitoring and the Go/Rust decision boundary. Context monitoring and compaction
-analysis remain unimplemented; Go is retained.
+monitoring and the Go/Rust decision boundary. Context/compaction monitoring is a
+development preview; runtime rollout and context estimation are not implemented.
+Go is retained.
 
 - **CT-008 — COMPLETED / ACCEPTED:** unified metadata foundation, opt-in schema v2
   and v1 compatibility. Merged into main; no installation or active-sync rollout.
-- **CT-004/005/006/007 — not implemented:** context/compaction and future session/
-  activity consumers remain separately scoped work; metadata support is not their
-  completed implementation.
+- **CT-004/005 — development implementation, awaiting approval:** context-window
+  observations, compaction/window history and explicit unknowns. No runtime rollout.
+- **CT-006/007 — not implemented:** future session/activity FinOps consumers remain
+  separately scoped work.
 
 The following ideas are planned, but are not available yet:
 

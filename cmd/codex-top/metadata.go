@@ -1,16 +1,45 @@
 package main
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"os"
+	"os/signal"
 	"path/filepath"
+	"syscall"
 	"time"
 
+	"github.com/dj/codex-top/internal/output"
 	"github.com/dj/codex-top/internal/sessionmeta"
 )
 
-func runMetadata(home, dataHome, source, sinceArg, untilArg string, imports, ids []string, asJSON, export bool) error {
+func runMetadata(home, dataHome, source, sinceArg, untilArg string, imports, ids []string, asJSON, export, contextOnly, watch bool) error {
+	once := func() error {
+		if watch {
+			output.ClearScreen(os.Stdout)
+		}
+		return runMetadataOnce(home, dataHome, source, sinceArg, untilArg, imports, ids, asJSON, export, contextOnly)
+	}
+	if !watch {
+		return once()
+	}
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	tick := time.NewTicker(5 * time.Second)
+	defer tick.Stop()
+	for {
+		if e := once(); e != nil {
+			return e
+		}
+		select {
+		case <-ctx.Done():
+			return nil
+		case <-tick.C:
+		}
+	}
+}
+func runMetadataOnce(home, dataHome, source, sinceArg, untilArg string, imports, ids []string, asJSON, export, contextOnly bool) error {
 	until := time.Now()
 	since := time.Date(until.Year(), until.Month(), until.Day(), 0, 0, 0, 0, until.Location())
 	var e error
@@ -66,6 +95,10 @@ func runMetadata(home, dataHome, source, sinceArg, untilArg string, imports, ids
 	}
 	if asJSON {
 		return json.NewEncoder(os.Stdout).Encode(report)
+	}
+	if contextOnly {
+		output.PrintContextReport(os.Stdout, report)
+		return nil
 	}
 	fmt.Println("Codex Top — unified session metadata (schema v2, opt-in)")
 	fmt.Printf("Interval %s — %s\n", since.Format(time.RFC3339), until.Format(time.RFC3339))
