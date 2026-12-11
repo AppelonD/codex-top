@@ -251,7 +251,11 @@ func (r *reader) event(at time.Time, typ string, p raw, payload json.RawMessage)
 		r.add(base)
 		if base.Usage.Request != nil {
 			n := base.Usage.Request.Input
-			r.add(Record{At: at, Session: base.Session, TurnID: base.TurnID, RootTurn: base.RootTurn, Response: base.Response, Kind: "context", Provenance: "token_usage_record", Quality: []string{"unknown_occupancy"}, Context: &Context{Window: r.window, RequestInput: &n}})
+			window := r.window
+			if base.Session != "" && base.Session != r.session {
+				window = ""
+			}
+			r.add(Record{At: at, Session: base.Session, TurnID: base.TurnID, RootTurn: base.RootTurn, Response: base.Response, Kind: "context", Provenance: "token_usage_record", Quality: []string{"unknown_occupancy"}, Context: &Context{Window: window, RequestInput: &n}})
 		}
 	case typ == "event_msg" && p.Type == "token_count":
 		// Legacy token_count has no authoritative request/turn identity. Do not copy
@@ -387,6 +391,25 @@ func (r *reader) event(at time.Time, typ string, p raw, payload json.RawMessage)
 		r.add(base)
 	case typ == "event_msg" && p.Type == "item_completed" && p.Item != nil:
 		item := p.Item
+		if item.Type == "ContextCompaction" {
+			v := LocalCompactionSpan{Item: ID("item", item.ID), Session: r.session, Turn: ID("turn", p.TurnID), ObservedAt: at.UTC(), Started: msTime(p.ItemStart), Ended: msTime(p.ItemEnd)}
+			if p.ThreadID != "" {
+				v.Session = ID("session", p.ThreadID)
+				if _, ok := r.sessions[v.Session]; !ok {
+					r.sessions[v.Session] = Session{ID: v.Session, Role: "unknown"}
+				}
+			}
+			if v.Item == "" {
+				r.problem("invalid_metadata")
+				return
+			}
+			if v.Started != nil && v.Ended != nil && v.Ended.Before(*v.Started) {
+				v.Ended = nil
+				r.problem("invalid_duration")
+			}
+			r.d.LocalCompactions = append(r.d.LocalCompactions, v)
+			return
+		}
 		k := "other"
 		switch item.Type {
 		case "CommandExecution":

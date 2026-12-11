@@ -44,16 +44,17 @@ type TurnReport struct {
 	TTFTMS     *float64      `json:"ttft_ms,omitempty"`
 }
 type Report struct {
-	Since      time.Time       `json:"since"`
-	Until      time.Time       `json:"until"`
-	Total      ledger.Tokens   `json:"total"`
-	Agent      ledger.Tokens   `json:"agent"`
-	Guardian   ledger.Tokens   `json:"guardian"`
-	Other      ledger.Tokens   `json:"other"`
-	Incomplete bool            `json:"incomplete"`
-	Quality    []string        `json:"quality,omitempty"`
-	Sessions   []SessionReport `json:"sessions"`
-	Turns      []TurnReport    `json:"turns"`
+	Since      time.Time        `json:"since"`
+	Until      time.Time        `json:"until"`
+	Total      ledger.Tokens    `json:"total"`
+	Agent      ledger.Tokens    `json:"agent"`
+	Guardian   ledger.Tokens    `json:"guardian"`
+	Other      ledger.Tokens    `json:"other"`
+	Incomplete bool             `json:"incomplete"`
+	Quality    []string         `json:"quality,omitempty"`
+	Sessions   []SessionReport  `json:"sessions"`
+	Turns      []TurnReport     `json:"turns"`
+	Contexts   []ContextMonitor `json:"context_monitoring"`
 }
 
 func note(q *[]string, s string) {
@@ -180,6 +181,7 @@ func Analyze(data []Dataset, since, until time.Time, selected map[string]bool) (
 		}
 		return v
 	}
+	var localCompactions []LocalCompactionSpan
 	for _, d := range data {
 		if e := d.Validate(); e != nil {
 			return out, e
@@ -195,6 +197,7 @@ func Analyze(data []Dataset, since, until time.Time, selected map[string]bool) (
 			get(s)
 			sources[s.ID][d.Source] = true
 		}
+		localCompactions = append(localCompactions, d.LocalCompactions...)
 		for _, r := range d.Records {
 			if sessions[r.Session] == nil {
 				continue
@@ -534,5 +537,6 @@ func Analyze(data []Dataset, since, until time.Time, selected map[string]bool) (
 	}
 	sort.Slice(out.Turns, func(i, j int) bool { return out.Turns[i].ID < out.Turns[j].ID })
 	sort.Strings(out.Quality)
+	out.Contexts = monitor(records, out.Sessions, localCompactions, since, until)
 	return out, nil
 }

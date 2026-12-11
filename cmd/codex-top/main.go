@@ -28,6 +28,7 @@ func main() {
 	statusMode := flag.Bool("status", false, "show private synchronization status without network access")
 	trigger := flag.Bool("trigger", false, "queue background sync; informational/fail-open")
 	showVersion := flag.Bool("version", false, "show build/source version")
+	contextMode := flag.Bool("context", false, "read-only context window and compaction monitoring (CT-004/005)")
 	metadata := flag.Bool("session-metadata", false, "opt-in unified session metadata view; no sync or state writes")
 	metadataJSON := flag.Bool("metadata-json", false, "print unified analysis as JSON")
 	metadataExport := flag.Bool("metadata-export", false, "explicitly write a shadow schema-v2 export (never active sync files)")
@@ -37,6 +38,9 @@ func main() {
 	flag.Func("metadata-import", "read an additional v1/v2 metadata snapshot (repeatable)", func(s string) error { metadataImports = append(metadataImports, s); return nil })
 	flag.Func("metadata-session", "select a pseudonymous session ID (repeatable)", func(s string) error { metadataIDs = append(metadataIDs, s); return nil })
 	flag.Parse()
+	if *contextMode {
+		*metadata = true
+	}
 	if !*metadata && (*metadataJSON || *metadataExport || *since != "" || *until != "" || len(metadataImports) > 0 || len(metadataIDs) > 0) {
 		fatal(fmt.Errorf("metadata options require --session-metadata"))
 	}
@@ -50,7 +54,7 @@ func main() {
 			modes++
 		}
 	}
-	if modes > 1 || (modes > 0 && (*watch || *export || *combined)) {
+	if modes > 1 || (modes > 0 && ((*watch && !*metadata) || *export || *combined)) {
 		fatal(fmt.Errorf("incompatible modes"))
 	}
 	if *showVersion {
@@ -64,6 +68,9 @@ func main() {
 			fmt.Println("codex-top: sync trigger unavailable; workflow may continue")
 		}
 		return
+	}
+	if *watch && *metadataExport {
+		fatal(fmt.Errorf("metadata watch is read-only; export separately"))
 	}
 	if *watch && *export {
 		fatal(fmt.Errorf("--watch and --export cannot be combined"))
@@ -91,7 +98,7 @@ func main() {
 		fatal(err)
 	}
 	if *metadata {
-		if e := runMetadata(home, dataHome, cfg.Source, *since, *until, metadataImports, metadataIDs, *metadataJSON, *metadataExport); e != nil {
+		if e := runMetadata(home, dataHome, cfg.Source, *since, *until, metadataImports, metadataIDs, *metadataJSON, *metadataExport, *contextMode, *watch); e != nil {
 			fatal(e)
 		}
 		return

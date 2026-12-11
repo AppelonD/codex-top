@@ -32,4 +32,23 @@ after=$(sha256sum "$active" | cut -d ' ' -f 1)
 [ "$before" = "$after" ] && [ ! -e "$scratch/unexpected-call" ]
 if "$binary" --session-metadata --sync > /dev/null 2>&1; then echo 'Mixed sync mode accepted' >&2; exit 1; fi
 if "$binary" --metadata-json > /dev/null 2>&1; then echo 'Implicit metadata mode accepted' >&2; exit 1; fi
+"$binary" --source synthetic --context > "$scratch/context-report"
+grep -q 'Occupancy unknown' "$scratch/context-report"
+grep -q 'Request input 16' "$scratch/context-report"
+if grep -q '%' "$scratch/context-report"; then echo 'Request input became utilization' >&2; exit 1; fi
+"$binary" --source synthetic --context --watch > "$scratch/context-watch" 2>&1 &
+watch_pid=$!
+i=0
+while [ "$i" -lt 100 ] && ! grep -q 'Context / Compaction' "$scratch/context-watch"; do
+    i=$((i + 1))
+    sleep 0.1
+done
+kill -TERM "$watch_pid" 2>/dev/null || :
+wait "$watch_pid"
+grep -q 'Context / Compaction' "$scratch/context-watch"
+if "$binary" --context --watch --metadata-export > /dev/null 2>&1; then echo 'Watch accepted writes' >&2; exit 1; fi
+[ ! -e "$scratch/unexpected-call" ]
+after_context=$(sha256sum "$active" | cut -d ' ' -f 1)
+[ "$before" = "$after_context" ]
+printf 'CT-004/005 CLI context/unknowns/watch-SIGTERM/read-only isolation: PASS\n'
 printf 'CT-008 CLI opt-in/v1+v2/dedup/privacy/shadow isolation: PASS\n'

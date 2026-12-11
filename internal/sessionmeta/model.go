@@ -91,13 +91,14 @@ type Record struct {
 	Account    *Account    `json:"account,omitempty"`
 }
 type Dataset struct {
-	Version    int       `json:"version"`
-	Source     string    `json:"source_id"`
-	ExportedAt time.Time `json:"exported_at"`
-	Incomplete bool      `json:"incomplete"`
-	Quality    []string  `json:"quality,omitempty"`
-	Sessions   []Session `json:"sessions"`
-	Records    []Record  `json:"records"`
+	Version          int                   `json:"version"`
+	Source           string                `json:"source_id"`
+	ExportedAt       time.Time             `json:"exported_at"`
+	Incomplete       bool                  `json:"incomplete"`
+	Quality          []string              `json:"quality,omitempty"`
+	Sessions         []Session             `json:"sessions"`
+	Records          []Record              `json:"records"`
+	LocalCompactions []LocalCompactionSpan `json:"-"`
 }
 
 func ID(kind, value string) string {
@@ -154,6 +155,14 @@ func (d Dataset) Validate() error {
 			return bad()
 		}
 		sessions[s.ID] = true
+	}
+	for _, v := range d.LocalCompactions {
+		if !ValidID(v.Item) || !sessions[v.Session] || !optionalID(v.Turn) || !utc(v.ObservedAt) || !timeOK(v.Started) || !timeOK(v.Ended) {
+			return bad()
+		}
+		if v.Started != nil && v.Ended != nil && v.Ended.Before(*v.Started) {
+			return bad()
+		}
 	}
 	for _, r := range d.Records {
 		if !ValidID(r.ID) || r.ID != RecordID(r) || !sessions[r.Session] || !utc(r.At) || !optionalID(r.TurnID) || !optionalID(r.RootTurn) || !optionalID(r.ParentTurn) || !optionalID(r.Response) || !qualityOK(r.Quality) {

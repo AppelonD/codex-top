@@ -4,6 +4,33 @@ Updated: 2026-12-11. Repository: `AppelonD/codex-top`.
 Release branch/upstream: `main` / `origin/main`.
 Retained development branch: `feature/quota-finops` (CT-004 and CT-005).
 
+## CT-004 / CT-005 development checkpoint (2026-12-11)
+
+Branch: `feature/ct004-ct005`, created from latest main
+`e5ff9a726bb893aab51dba6ebf306e2c3dc19bc9`. Implemented/tested monitoring awaits
+approval; no merge, installation, deployment or active synchronization change.
+Existing feature branches remain intact. See
+[context/compaction monitoring](context-compaction-monitoring.md).
+
+The CT-008-based read-only `--context` view (including watch and JSON) separates
+reported capacity, request-input proxy and unknown actual occupancy. It records
+window transitions and compaction history, distinguishes initialization/history
+markers, keeps before/after fields unknown when not measured and separately shows
+available native ContextCompaction item lifecycle spans without guessing their
+window association or calling them internal compaction duration.
+
+Native schema investigation found no explicit occupancy or actual compaction
+before/after occupancy fields. The additional lifecycle endpoints are transient
+local evidence, deliberately not added to strict persisted schema v2. V1/v2
+snapshot compatibility and active v1 collection/sync remain unchanged. No metrics
+are inferred from raw conversation history or cumulative token counters.
+
+Synthetic Go/CLI regressions and read-only local acceptance matched the known
+morning baseline and native historical compaction/lifecycle metadata. Private
+measurements, reports, IDs and snapshots are not committed or exported by that
+check. No changes were made to installed binaries, services/timers, Workshop,
+Head, comfyui-api-server or AI LAB skills. CT-006/007 are not implemented.
+
 ## CT-008 — COMPLETED / ACCEPTED (2026-12-11)
 
 Branch: `feature/ct008-session-metadata`, created from freshly fetched main
