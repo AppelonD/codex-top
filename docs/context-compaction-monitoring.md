@@ -1,8 +1,9 @@
 # CT-004 / CT-005 — Context Window and Compaction Monitoring
 
-Development implementation on `feature/ct004-ct005`, based on accepted CT-008.
-No database, service, installed binary, deployment, active synchronization or
-runtime configuration is changed. Approval/merge/rollout remain separate actions.
+COMPLETED / ACCEPTED (2026-12-11), based on accepted CT-008. Merged into main;
+brat-girl rollout uses the existing versioned user installer with rollback.
+No database, new service, v2 synchronization or runtime configuration change.
+Workshop rollout remains separate; the feature branch is retained.
 
 ## Read-only CLI
 

@@ -2,7 +2,23 @@
 
 Updated: 2026-12-11. Repository: `AppelonD/codex-top`.
 Release branch/upstream: `main` / `origin/main`.
-Retained development branch: `feature/quota-finops` (CT-004 and CT-005).
+Retained development branches: `feature/quota-finops`,
+`feature/ct008-session-metadata`, `feature/ct004-ct005`.
+
+## CT-004 / CT-005 — COMPLETED / ACCEPTED (2026-12-11)
+
+User accepted the monitoring implementation; feature/ct004-ct005 is merged into
+main. Post-merge Go regressions, both CLI suites and isolated installer rollback
+checks passed. The versioned user-local main release is authorized on brat-girl,
+with checksum verification, previous release retained and real rollback/reinstall
+verification. Installed context, watch, JSON and existing dashboard commands are
+checked locally without retaining private reports in Git.
+
+The existing five-minute timer and active v1 synchronization remain unchanged.
+No v2 synchronization, CT-006/007 implementation, Workshop/Head rollout or AI LAB
+changes are included. Workshop remains on its previous accepted release pending
+separate rollout. All existing feature branches are preserved. Earlier checkpoint
+statements below describe their historical dates, not current acceptance.
 
 ## CT-004 / CT-005 development checkpoint (2026-12-11)
 
