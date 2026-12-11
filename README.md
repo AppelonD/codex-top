@@ -203,6 +203,15 @@ ordinary display/watch does not write history. The legacy history file, if any,
 is left untouched. Generated binaries and runtime directories are Git-ignored.
 Never attach personal exports or raw session logs to public issues or PRs.
 
+## CT-008 development preview
+
+The opt-in [unified session metadata foundation](docs/unified-session-metadata.md)
+adds native request/turn attribution, guardian separation, context/compaction
+metadata and tool spans. It has a v1 compatibility reader and an explicit,
+private shadow schema-v2 export. It does not upgrade the installed application
+or change the active v1 synchronization stream. See the document for preview
+commands, quality semantics and remaining limitations.
+
 ## Roadmap
 
 See [development status and future backlog](docs/development-status.md) for

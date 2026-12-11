@@ -13,3 +13,6 @@ history.jsonl
 /previous
 /install.lock
 /config.json
+
+# Explicit CT-008 shadow exports/state if data is redirected into the checkout
+metadata-v2/
